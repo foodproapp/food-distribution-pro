@@ -6,28 +6,9 @@
 <meta name="theme-color" content="#26345d">
 <title>پروفایل مدیران و ویزیتورها | آدرین نوین</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f3fa;font-family:Tahoma;color:#283047}
-header{background:linear-gradient(120deg,#202b50,#35477d,#6578d6);color:white;padding:22px 15px;text-align:center}
-main{max-width:1100px;margin:22px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:15px;margin:14px 0;box-shadow:0 7px 22px #202b5010}
-button{padding:11px 15px;border:0;border-radius:9px;background:#394b83;color:white;font:inherit;cursor:pointer}
-button.secondary{background:#e9edf8;color:#26345d}
-input{width:100%;padding:12px;border:1px solid #dce1ef;border-radius:9px;font:inherit;margin:6px 0}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;border-bottom:1px solid #e5e9f2;text-align:right}
-th{background:#eef1fa;color:#26345d}
-.tablewrap{overflow:auto}
-.message{padding:12px;border-radius:10px;background:#fff0c2;white-space:pre-wrap}
-.error{background:#ffe0e0;color:#9d2424}
-.good{background:#dcf5e9;color:#17603d}
-.hidden{display:none}
-.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e7f5ee;color:#17603d;font-size:12px}
-.inactive{background:#ffe7e7;color:#a22}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="profile-page">
 <header>
 <h2>پروفایل مدیران و ویزیتورها</h2>
 <p>سیستم مدیریت فروش و پخش آدرین نوین</p>
@@ -39,9 +20,9 @@ th{background:#eef1fa;color:#26345d}
  <button onclick="location.href='./index.html'">بازگشت به سامانه</button>
 </section>
 <section id="directory" class="card hidden">
- <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+ <div class="page-head">
   <h3>فهرست حساب‌ها</h3>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div class="profile-actions">
    <button class="secondary" onclick="loadProfiles()">به‌روزرسانی</button>
    <button onclick="location.href='./index.html'">بازگشت به سامانه</button>
   </div>
@@ -73,6 +54,7 @@ async function init(){
  }catch(e){showError("خطا در بررسی دسترسی: "+e.message);}
 }
 async function loadProfiles(){
+ $("status").className="message";
  $("status").textContent="در حال دریافت اطلاعات...";
  const {data,error}=await db.from("profiles")
   .select("id,role,active,full_name,nickname,phone")

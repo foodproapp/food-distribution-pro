@@ -9,110 +9,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 
-<style>
-*{box-sizing:border-box}
-:root{
---main:#26345d;--main2:#394b83;--accent:#6578d6;
---accent2:#8292ed;--red:#c43d52;--bg:#f1f3fa;
---text:#283047;--muted:#737d99;--line:#e3e7f1;
---green:#168b70;--gold:#b47b23
-}
-body{margin:0;background:linear-gradient(135deg,#f3f5fb,#e9edf8);font-family:Tahoma;color:var(--text)}
-header{background:linear-gradient(120deg,#202b50,#35477d,#6578d6);color:white;padding:25px 15px;text-align:center;box-shadow:0 7px 25px #202b5030}
-header h1{margin:0 0 10px;font-size:24px}
-header p{margin:0;color:#e1e7ff}
-main{max-width:1400px;margin:22px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:17px;margin:15px 0;border:1px solid var(--line);box-shadow:0 8px 25px #202b500c}
-h2,h3{margin-top:0;color:var(--main)}
-input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #dce1ef;border-radius:10px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6578d620}
-button{background:linear-gradient(120deg,var(--main2),var(--accent));color:white;border:0;cursor:pointer;font-weight:bold;transition:.2s}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-button.secondary{background:#e9edf8;color:var(--main)}
-button.danger{background:linear-gradient(120deg,#a92d42,#d44b60);color:white}
-button.success-btn{background:linear-gradient(120deg,#087c62,#1ba889)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.hidden{display:none!important}
-.message{padding:13px;background:#fff0c2;border-radius:11px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.success{background:#dcf5e9;color:#17603d}
-.error{background:#ffe0e0;color:#9d2424}
-.product{border:1px solid var(--line);padding:15px;border-radius:15px;background:white;box-shadow:0 5px 16px #202b5008}
-.product img{width:100%;height:155px;object-fit:contain;background:#f5f6fb;border-radius:10px}
-.price{color:var(--green);font-weight:bold}
-.small{font-size:12px;color:var(--muted);line-height:2}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:570px}
-td,th{padding:11px;border-bottom:1px solid #e5e9f2;text-align:right}
-th{background:#eef1fa;color:var(--main)}
-.modal{position:fixed;inset:0;background:#11182bcc;z-index:20;display:flex;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(5px)}
-.modalbox{background:white;width:100%;max-width:760px;max-height:90vh;overflow:auto;padding:22px;border-radius:18px;box-shadow:0 20px 60px #0003}
-.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modalhead h2{margin:0}
-.close{width:auto;background:#edf0f7;color:#333;padding:9px 15px}
-.stat{background:linear-gradient(135deg,#dce7ff,#f2f4ff);padding:17px;border-radius:14px;text-align:center}
-.stat strong{display:block;font-size:22px;color:var(--main2);margin-top:8px}
-.section-title{border-bottom:1px solid var(--line);padding-bottom:12px}
-.section-title:before{content:"";display:inline-block;width:5px;height:22px;background:var(--accent);border-radius:5px;margin-left:9px;vertical-align:middle}
-.warning{background:#fff2d8;color:#925313;padding:12px;border-radius:10px}
-.bar-row{display:grid;grid-template-columns:100px 1fr 65px;gap:8px;align-items:center;margin:10px 0;font-size:12px}
-.bar-bg{background:#edf0f8;border-radius:20px;height:13px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--main2));border-radius:20px}
-.inline-actions{display:flex;gap:6px;flex-wrap:wrap}
-.inline-actions button{width:auto;min-width:90px}
-.status-active{color:#168b70;font-weight:bold}
-.status-fired{color:#c43d52;font-weight:bold}
-.location-card{border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;background:#fafbff}
-.location-actions{display:flex;gap:8px;flex-wrap:wrap}
-.location-actions button{width:auto;flex:1;min-width:130px}
-.consent{display:flex;align-items:flex-start;gap:9px;padding:12px;background:#f1f4fc;border-radius:10px;margin:10px 0;font-size:13px;line-height:2}
-.consent input{width:auto;margin:5px 0}
-.page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.page-head button{width:auto}
-@media(max-width:600px){
-header h1{font-size:19px}
-.card{padding:15px}
-.modalbox{padding:15px}
-.bar-row{grid-template-columns:75px 1fr 55px}
-}
-@media print{.no-print{display:none!important}}
-.header-logo{
-  width:min(260px,70vw);
-  max-height:130px;
-  object-fit:contain;
-  display:block;
-  margin:0 auto 12px;
-  border-radius:12px;
-}
-
-/* صفحه مستقل محصولات */
-#productPage .product{min-width:0}
-
-#invoicePickerList{
-  max-height:60vh;
-  overflow:auto;
-}
-
-#invoicePickerList input[type="checkbox"]{
-  width:20px;
-  height:20px;
-}
-.product.dragging {
-  opacity: 0.4;
-}
-
-.product.drag-over {
-  border: 2px dashed #2196f3;
-  transform: scale(1.02);
-}
-
-.drag-hint {
-  padding: 10px;
-  text-align: center;
-  color: #2196f3;
-  font-size: 13px;
-}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
@@ -186,13 +83,16 @@ header h1{font-size:19px}
 
 <section id="managerPanel" class="hidden">
 
+<div class="card profile-shortcut-card">
+<h3 class="section-title">مدیریت حساب‌ها</h3>
+<p class="small">مشاهده فهرست مدیران و ویزیتورها، شماره تماس و وضعیت حساب‌ها.</p>
+<button class="secondary" type="button" onclick="location.href='./profile.html'">مشاهده پروفایل‌ها</button>
+</div>
+
 <div class="card">
 <h3 class="section-title">مدیریت محصولات</h3>
 <button onclick="openProductPage()">باز کردن فهرست محصولات</button>
 </div>
-<button onclick="openProfilesPage()">
-  👥 مدیریت پروفایل کاربران
-</button>
 <div class="card">
   <h3 class="section-title">فاکتور فروش</h3>
   <button onclick="openInvoiceModal()">
@@ -219,11 +119,6 @@ header h1{font-size:19px}
 <div id="archivedReports" class="tablewrap"></div>
 </div>
 
-<div class="card">
-<h3 class="section-title">پروفایل مدیران و ویزیتورها</h3>
-<p class="small">مشاهده اطلاعات ثبت‌شده حساب‌های مدیر و ویزیتور در صفحه جداگانه.</p>
-<button class="secondary" onclick="window.open('./profiles.html','_blank')">باز کردن پروفایل‌ها</button>
-</div>
 <div class="card">
 <h3 class="section-title">مدیریت ویزیتورها</h3>
 <button class="secondary" onclick="loadVisitors()">به‌روزرسانی</button>
@@ -394,14 +289,12 @@ header h1{font-size:19px}
 <select id="categorySelect">
 <option value="">بدون دسته‌بندی</option>
 </select>
-<input id="unit" placeholder="واحد پایه؛ مثلاً عدد" oninput="refreshStockUnitOptions()">
-<div style="grid-column:1/-1;border:1px solid var(--line);padding:12px;border-radius:12px"><strong>واحدهای فروش این محصول</strong><p class="small">برای هر واحد، ضریب را به واحد پایه وارد کن؛ مثلاً هر بسته ۶ عدد و هر کارتن ۷۲ عدد.</p><div id="productUnitsEditor"></div><button type="button" class="secondary" onclick="addProductUnitRow()">افزودن واحد جدید</button></div>
-<input id="stock" type="number" min="0" step="1" placeholder="موجودی اولیه">
-<select id="stockUnit" aria-label="واحد موجودی و حداقل موجودی" onchange="changeStockInputUnit(this.value)"></select>
-<input id="minStock" type="number" min="0" step="1" placeholder="حداقل موجودی بر اساس واحد انتخابی">
-<input id="buyPrice" type="number" min="0" placeholder="قیمت خرید هر واحد پایه">
-<input id="sellPrice" type="number" min="0" placeholder="قیمت فروش هر واحد پایه">
-<input id="consumerPrice" type="number" min="0" placeholder="قیمت مصرف‌کننده هر واحد پایه">
+<input id="unit" placeholder="واحد">
+<input id="stock" type="number" min="0" step="1" placeholder="تعداد اولیه موجودی">
+<input id="minStock" type="number" min="0" step="1" placeholder="حداقل موجودی">
+<input id="buyPrice" type="number" min="0" placeholder="قیمت خرید">
+<input id="sellPrice" type="number" min="0" placeholder="قیمت فروش">
+<input id="consumerPrice" type="number" min="0" placeholder="قیمت مصرف‌کننده">
 <input id="barcode" placeholder="بارکد">
 </div>
 
@@ -448,8 +341,7 @@ header h1{font-size:19px}
 <h2>ثبت خرید</h2>
 <button class="close" onclick="closePurchaseModal()">بستن</button>
 </div>
-<select id="purchaseProduct" onchange="renderPurchaseUnitOptions()"></select>
- <select id="purchaseUnit"></select>
+<select id="purchaseProduct"></select>
 <div class="grid">
 <input id="purchaseQuantity" type="number" min="1" placeholder="تعداد">
 <input id="purchaseUnitPrice" type="number" min="0" placeholder="قیمت خرید هر واحد">
@@ -535,174 +427,6 @@ const fmtDate=d=>d?new Date(d).toLocaleString("fa-IR"):"-";
 const safeNumber=v=>Number.isFinite(Number(v))?Number(v):0;
 const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usernameEmail=u=>u.trim().toLowerCase()+"@login.food-distribution.invalid";
-
-function getProductUnits(product){
- const baseName=String(product?.unit||"عدد").trim()||"عدد";
- const units=[{name:baseName,factor:1}],saved=Array.isArray(product?.unit_options)?product.unit_options:[];
- if(saved.length){
-  saved.forEach(u=>{const name=String(u?.name||"").trim(),factor=Math.trunc(safeNumber(u?.factor));
-   if(name&&name!==baseName&&Number.isInteger(factor)&&factor>1&&!units.some(x=>x.name.toLowerCase()===name.toLowerCase()))units.push({name,factor});});
- }else{
-  const pf=Math.max(1,Math.trunc(safeNumber(product?.package_factor)||1)),cf=Math.max(1,Math.trunc(safeNumber(product?.carton_factor)||1));
-  if(product?.package_unit&&pf>1)units.push({name:product.package_unit,factor:pf});
-  if(product?.carton_unit&&product?.package_unit&&cf>1)units.push({name:product.carton_unit,factor:pf*cf});
- }
- return units;
-}
-function addProductUnitRow(name="",factor=2){
- const box=$("productUnitsEditor");if(!box)return;
- const row=document.createElement("div");row.className="unit-config-row";row.style.cssText="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin:8px 0";
- const n=document.createElement("input");n.className="unit-config-name";n.placeholder="نام واحد؛ مثلاً کارتن";n.value=name;
- const f=document.createElement("input");f.className="unit-config-factor";f.type="number";f.min="2";f.step="1";f.placeholder="تعداد واحد پایه";f.value=String(factor);
- const b=document.createElement("button");b.type="button";b.className="danger";b.textContent="حذف";b.style.width="auto";b.onclick=()=>{row.remove();refreshStockUnitOptions();};
- n.addEventListener("input",refreshStockUnitOptions);f.addEventListener("input",refreshStockUnitOptions);row.append(n,f,b);box.append(row);refreshStockUnitOptions();
-}
-function renderProductUnitEditor(units=[]){const box=$("productUnitsEditor");if(!box)return;box.innerHTML="";(units||[]).forEach(u=>addProductUnitRow(u.name,u.factor));refreshStockUnitOptions();}
-function readProductUnitEditor(){return [...document.querySelectorAll("#productUnitsEditor .unit-config-row")].map(row=>({name:row.querySelector(".unit-config-name")?.value.trim()||"",factor:Number(row.querySelector(".unit-config-factor")?.value)})).filter(x=>x.name);}
-function refreshStockUnitOptions(selected){
- const select=$("stockUnit");if(!select)return;const base=String($("unit")?.value||"عدد").trim()||"عدد";
- const units=[{name:base,factor:1},...readProductUnitEditor().filter(x=>Number.isInteger(x.factor)&&x.factor>1)];
- const old=selected||select.selectedOptions?.[0]?.textContent?.split(" (هر")[0]||base;select.innerHTML="";
- units.forEach(u=>{const o=document.createElement("option");o.value=String(u.factor);o.textContent=u.name+" (هر ۱ "+u.name+" = "+u.factor+" "+base+")";select.append(o);});
- select.value=String(units.find(u=>u.name===old)?.factor||1);
-}
-function updateStockInputHints(){const select=$("stockUnit"),factor=Number(select?.value||1),unit=select?.selectedOptions?.[0]?.textContent?.split(" (هر")[0]||$("unit")?.value||"عدد";const a=$("stock"),b=$("minStock");if(a)a.placeholder="موجودی به "+unit;if(b)b.placeholder="حداقل موجودی به "+unit;if(select)select.dataset.factor=String(factor);}
-function changeStockInputUnit(nextValue){const select=$("stockUnit"),oldFactor=Number(select?.dataset.factor||1),newFactor=Number(nextValue||1);if(!select||!Number.isFinite(newFactor)||newFactor<1)return;for(const id of ["stock","minStock"]){const field=$(id);if(field&&field.value!==""){const baseValue=Number(field.value)*oldFactor;field.value=Number.isFinite(baseValue)?String(baseValue/newFactor):field.value;}}updateStockInputHints();}
-function getPreferredInventoryUnit(product){const units=getProductUnits(product).slice().sort((a,b)=>b.factor-a.factor),stock=Math.max(0,safeNumber(product?.stock)),min=Math.max(0,safeNumber(product?.min_stock));return units.find(u=>stock%u.factor===0&&min%u.factor===0)||units[units.length-1]||{name:product?.unit||"عدد",factor:1};}
-function formatInventory(product){const u=getPreferredInventoryUnit(product);return {stock:safeNumber(product?.stock)/u.factor,minStock:safeNumber(product?.min_stock)/u.factor,unit:u.name,factor:u.factor};}
-function setInvoiceItemUnit(index,unitName){const item=invoiceItems[index];if(!item)return;const unit=getProductUnits(item.product).find(x=>x.name===unitName);if(!unit)return;item.saleUnit=unit.name;item.factor=unit.factor;item.saleQty=Math.max(1,Math.ceil(safeNumber(item.quantity)/unit.factor));item.quantity=item.saleQty*unit.factor;renderInvoiceItems();}
-function setInvoiceItemQuantity(index,value){const item=invoiceItems[index];if(!item)return;const qty=Number(value);if(!Number.isInteger(qty)||qty<1){item.saleQty=0;item.quantity=0;}else{item.saleQty=qty;item.quantity=qty*Math.max(1,Math.trunc(safeNumber(item.factor)||1));}renderInvoiceItems();}
-async function saveInvoiceUnitMetadata(invoiceId){
- const payload=invoiceItems.map(x=>({product_id:Number(x.product.id),sale_unit:String(x.saleUnit||x.product.unit||"عدد"),sale_quantity:Number(x.saleQty??(safeNumber(x.quantity)/Math.max(1,safeNumber(x.factor)||1))),unit_factor:Math.max(1,Math.trunc(safeNumber(x.factor)||1))}));
- const {error}=await db.rpc("save_invoice_unit_metadata",{p_invoice_id:Number(invoiceId),p_items:payload});if(error)throw error;
-}
-
-async function loadSales(){
- if(!db||!profile)return;
- const box=$("managerSales");
- if(box)box.textContent="در حال دریافت گزارش فروش...";
- const {data,error}=await db.from("sales")
-  .select("id,visitor_id,product_id,quantity,returned_quantity,unit_price,total_price,buy_price_at_sale,created_at,products(name,unit)")
-  .order("created_at",{ascending:false})
-  .limit(1000);
- if(error){
-  if(box)box.textContent=error.message;
-  notice("خطای دریافت گزارش فروش: "+error.message,"error");
-  return;
- }
- recentSales=data||[];
- let netSales=0,profit=0,unknownProfit=0;
- const visitorTotals=new Map();
- recentSales.forEach(row=>{
-  const remaining=Math.max(0,safeNumber(row.quantity)-safeNumber(row.returned_quantity));
-  const amount=remaining*safeNumber(row.unit_price);
-  netSales+=amount;
-  if(row.buy_price_at_sale==null){unknownProfit++;}
-  else profit+=(safeNumber(row.unit_price)-safeNumber(row.buy_price_at_sale))*remaining;
-  const key=String(row.visitor_id||"");
-  const old=visitorTotals.get(key)||{count:0,total:0};
-  old.count++; old.total+=amount; visitorTotals.set(key,old);
- });
- if($("salesCount"))$("salesCount").textContent=money(recentSales.length);
- if($("salesTotal"))$("salesTotal").textContent=money(netSales);
- if($("profitTotal"))$("profitTotal").textContent=money(profit);
- if($("unknownProfitCount"))$("unknownProfitCount").textContent=money(unknownProfit);
- if(box){
-  let html="<table><tr><th>محصول</th><th>تعداد خالص</th><th>قیمت واحد</th><th>فروش خالص</th><th>سود</th><th>تاریخ</th></tr>";
-  recentSales.slice(0,100).forEach(row=>{
-   const qty=Math.max(0,safeNumber(row.quantity)-safeNumber(row.returned_quantity));
-   const amount=qty*safeNumber(row.unit_price);
-   const gain=row.buy_price_at_sale==null?"نامشخص":money((safeNumber(row.unit_price)-safeNumber(row.buy_price_at_sale))*qty);
-   html+="<tr><td>"+escapeHtml(row.products?.name||"محصول")+"</td><td>"+money(qty)+" "+escapeHtml(row.products?.unit||"")+
-    "</td><td>"+money(row.unit_price)+"</td><td>"+money(amount)+"</td><td>"+gain+"</td><td>"+escapeHtml(fmtDate(row.created_at))+"</td></tr>";
-  });
-  box.innerHTML=recentSales.length?html+"</table>":"فروشی ثبت نشده است.";
- }
- if(profile.role==="manager"){
-  const perf=$("visitorPerformance");
-  if(perf){
-   let html="<table><tr><th>ویزیتور</th><th>تعداد ردیف فروش</th><th>فروش خالص</th></tr>";
-   const entries=[...visitorTotals.entries()].sort((a,b)=>b[1].total-a[1].total);
-   entries.forEach(([id,v])=>{
-    const person=visitors.find(x=>String(x.id)===id);
-    html+="<tr><td>"+escapeHtml(person?.full_name||person?.nickname||"ویزیتور")+"</td><td>"+money(v.count)+"</td><td>"+money(v.total)+"</td></tr>";
-   });
-   perf.innerHTML=entries.length?html+"</table>":"فروشی برای نمایش وجود ندارد.";
-  }
-  const chart=$("salesChart");
-  if(chart){
-   const daily=new Map();
-   recentSales.forEach(row=>{
-    const d=new Date(row.created_at);
-    if(Number.isNaN(d.getTime()))return;
-    const key=d.toLocaleDateString("fa-IR");
-    const qty=Math.max(0,safeNumber(row.quantity)-safeNumber(row.returned_quantity));
-    daily.set(key,(daily.get(key)||0)+qty*safeNumber(row.unit_price));
-   });
-   const points=[...daily.entries()].slice(0,7).reverse();
-   const max=Math.max(1,...points.map(x=>x[1]));
-   chart.innerHTML=points.length?points.map(([day,value])=>"<div style='display:grid;grid-template-columns:90px 1fr 100px;gap:8px;align-items:center;margin:8px 0'><span>"+escapeHtml(day)+"</span><div style='height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden'><div style='height:100%;width:"+(value/max*100)+"%;background:#20a078'></div></div><b>"+money(value)+"</b></div>").join(""):"داده‌ای برای نمودار وجود ندارد.";
-  }
- }
-}
-
-async function refreshAll(){
- const jobs=[loadProducts(),loadSales(),loadInvoices(),loadCustomers()];
- if(profile?.role==="manager")jobs.push(loadPurchases());
- await Promise.all(jobs);
-}
-
-// گزارش‌های دوره‌ای آرشیوشده؛ فقط مدیر مجاز است.
-async function loadArchivedReports(){
- const box=$("archivedReports");
- if(!box||profile?.role!=="manager")return;
- box.textContent="در حال بارگذاری گزارش‌های آرشیوی...";
- try{
-  const {data,error}=await db.from("visitor_period_reports")
-   .select("id,visitor_id,period_type,period_start,period_end,sales_total,invoice_count,created_at")
-   .order("period_start",{ascending:false})
-   .order("created_at",{ascending:false})
-   .limit(500);
-  if(error)throw error;
-  const rows=data||[];
-  if(!rows.length){box.textContent="هنوز گزارشی در آرشیو ثبت نشده است.";return;}
-  const periodName=value=>({day:"روزانه",daily:"روزانه",month:"ماهانه",monthly:"ماهانه",year:"سالانه",yearly:"سالانه"}[String(value||"").toLowerCase()]||String(value||"نامشخص"));
-  let html="<table><tr><th>ویزیتور</th><th>نوع گزارش</th><th>از تاریخ</th><th>تا تاریخ</th><th>مجموع فروش</th><th>تعداد فاکتور</th><th>زمان آرشیو</th></tr>";
-  rows.forEach(row=>{
-   const person=visitors.find(v=>String(v.id)===String(row.visitor_id));
-   const visitorName=person?.full_name||person?.nickname||"ویزیتور غیرفعال/نامشخص";
-   const start=row.period_start?new Date(row.period_start+"T00:00:00").toLocaleDateString("fa-IR"):"-";
-   const end=row.period_end?new Date(row.period_end+"T00:00:00").toLocaleDateString("fa-IR"):"-";
-   html+="<tr><td>"+escapeHtml(visitorName)+"</td><td>"+escapeHtml(periodName(row.period_type))+"</td><td>"+escapeHtml(start)+"</td><td>"+escapeHtml(end)+"</td><td>"+money(row.sales_total)+"</td><td>"+money(row.invoice_count)+"</td><td>"+escapeHtml(fmtDate(row.created_at))+"</td></tr>";
-  });
-  box.innerHTML=html+"</table>";
- }catch(error){
-  box.textContent="خطا در دریافت آرشیو: "+error.message;
- }
-}
-
-// خروج امن و توقف ردیابی ویزیتور پیش از بستن نشست.
-async function logout(){
- if(!db)return;
- try{
-  await stopTrackingOnLogout();
-  if(locationRefreshTimer){clearInterval(locationRefreshTimer);locationRefreshTimer=null;}
-  const {error}=await db.auth.signOut();
-  if(error)throw error;
-  currentUser=null;
-  profile=null;
-  productList=[];invoiceItems=[];customers=[];visitors=[];recentSales=[];invoiceRows=[];
-  ["dashboard","productPage","locationPage","invoiceModal","invoicePickerModal","returnModal"].forEach(id=>$(id)?.classList.add("hidden"));
-  $("loginBox")?.classList.remove("hidden");
-  $("registerBox")?.classList.add("hidden");
-  $("loginForm")?.classList.remove("hidden");
-  $("password").value="";
-  $("username").value="";
-  notice("از حساب خارج شدی.");
- }catch(error){
-  notice("خروج ناموفق: "+error.message,"error");
- }
-}
 
 function message(id,text,type=""){
  const el=$(id);
@@ -1201,9 +925,7 @@ async function addCategory(){
 function openProductModal(){
  if(profile?.role==="manager")$("productModal").classList.remove("hidden");
 }
-function openProfilesPage() {
-    window.open('profile.html', '_blank');
-}
+
 function closeProductModal(){
  $("productModal").classList.add("hidden");
 }
@@ -1238,6 +960,90 @@ async function getProductImage(path){
  const {data,error}=await db.storage.from("product-images").createSignedUrl(path,3600);
 
  return error?null:data?.signedUrl||null;
+}
+
+async function addProduct(){
+ if(profile?.role!=="manager")return;
+
+ const name=$("productName").value.trim();
+ const buy=Number($("buyPrice").value);
+ const sell=Number($("sellPrice").value);
+ const consumer=Number($("consumerPrice").value);
+ const stock=Number($("stock").value);
+const minStock=Number($("minStock").value);
+
+ if(
+  !name||
+  $("buyPrice").value===""||
+  $("sellPrice").value===""||
+  $("consumerPrice").value===""
+ ){
+  return notice("اطلاعات محصول را کامل کن.","error");
+ }
+
+ if(
+  ![buy,sell,consumer,stock,minStock].every(Number.isFinite)||
+  [buy,sell,consumer,stock,minStock].some(x=>x<0)||
+  !Number.isInteger(stock)||
+  !Number.isInteger(minStock)
+){
+  return notice("مقادیر معتبر نیستند.","error");
+}
+ 
+
+ setBusy("addProductButton",true);
+
+ let path=null;
+
+ try{
+  path=await uploadProductImage($("productImage").files[0]);
+
+  const {error}=await db.from("products").insert({
+   name,
+   code:null,
+   category:$("categorySelect").value||null,
+   unit:$("unit").value.trim()||"عدد",
+   buy_price:buy,
+   sell_price:sell,
+   consumer_price:consumer,
+   stock:stock,
+min_stock:minStock,
+   barcode:$("barcode").value.trim()||null,
+   description:$("description").value.trim(),
+   image_url:path,
+   is_archived:false
+  });
+
+  if(error)throw error;
+
+  closeProductModal();
+
+  await loadProducts();
+
+  notice("محصول ثبت شد.");
+
+  [
+   "productName",
+   "unit",
+   "stock",
+"minStock",
+   "buyPrice",
+   "sellPrice",
+   "consumerPrice",
+   "barcode",
+   "description"
+  ].forEach(id=>$(id).value="");
+
+  $("productImage").value="";
+
+ }catch(e){
+  if(path)await db.storage.from("product-images").remove([path]);
+
+  notice("ثبت محصول ناموفق: "+e.message,"error");
+
+ }finally{
+  setBusy("addProductButton",false);
+ }
 }
 
 /* فاکتور جدید و ویرایش */
@@ -1427,12 +1233,9 @@ setBusy("recordSaleButton",true);
    throw Error("مبلغ دریافتی باید بین صفر و جمع فاکتور باشد.");
   }
 
-  if(invoiceItems.some(x=>!Number.isInteger(Number(x.quantity))||Number(x.quantity)<1)){
-   throw Error("تعداد کالا باید عدد صحیح و حداقل یک باشد.");
-  }
   const items=invoiceItems.map(x=>({
    product_id:Number(x.product.id),
-   quantity:Number(x.quantity)
+   quantity:x.quantity
   }));
 
   const {data,error}=await db.rpc("record_invoice",{
@@ -1450,32 +1253,22 @@ setBusy("recordSaleButton",true);
 
   if(error) throw error;
 
-// پس از ثبت موفق، شناسه فاکتور را پیدا و واحدهای انتخاب‌شده را ذخیره می‌کنیم.
-let postSaveWarning="",savedInvoiceId=null;
-try{
- const {data:invoiceRow,error:lookupError}=await db.from("invoices").select("id").eq("invoice_code",data).maybeSingle();
- if(lookupError)throw lookupError;
- if(!invoiceRow?.id)throw new Error("شناسه فاکتور پیدا نشد.");
- savedInvoiceId=invoiceRow.id;
- await saveInvoiceUnitMetadata(savedInvoiceId);
-}catch(metaError){
- console.error("Invoice unit metadata error:",metaError);
- postSaveWarning+=" واحدهای انتخاب‌شده ذخیره نشدند: "+metaError.message;
-}
-if(photoFile){
- try{
-  if(!savedInvoiceId)throw new Error("شناسه فاکتور برای اتصال عکس پیدا نشد.");
-  await uploadInvoicePhoto(photoFile,savedInvoiceId);
- }catch(photoError){
-  console.error("Photo upload error:",photoError);
-  postSaveWarning+=" عکس فاکتور ذخیره نشد: "+photoError.message;
- }
+// اگر عکس انتخاب شده باشد، بعد از ثبت فاکتور آپلود می‌شود
+let photoWarning = "";
+
+if (photoFile) {
+  try {
+    await uploadInvoicePhoto(photoFile, data);
+  } catch (photoError) {
+    console.error("Photo upload error:", photoError);
+    photoWarning = " فاکتور ثبت شد، اما عکس ذخیره نشد: " + photoError.message;
+  }
 }
 
 closeInvoiceModal();
 
-if (postSaveWarning) {
-  notice("فاکتور با شماره " + data + " ثبت شد؛ هشدار: " + postSaveWarning, "error");
+if (photoWarning) {
+  notice("فاکتور با شماره " + data + " ثبت شد." + photoWarning, "error");
 } else {
   notice("فاکتور با شماره " + data + " ثبت شد.");
 }
@@ -1537,12 +1330,9 @@ async function saveInvoiceEdit(){
  setBusy("recordSaleButton",true);
 
  try{
-  if(invoiceItems.some(x=>!Number.isInteger(Number(x.quantity))||Number(x.quantity)<1)){
-   throw Error("تعداد کالا باید عدد صحیح و حداقل یک باشد.");
-  }
   const items=invoiceItems.map(x=>({
    product_id:Number(x.product.id),
-   quantity:Number(x.quantity)
+   quantity:x.quantity
   }));
 
   const {error}=await db.rpc("update_invoice",{
@@ -1552,11 +1342,11 @@ async function saveInvoiceEdit(){
   });
 
   if(error)throw error;
-  let metadataWarning="";
-  try{await saveInvoiceUnitMetadata(editingInvoiceId);}
-  catch(metaError){metadataWarning=" (هشدار: اطلاعات واحد فروش ذخیره نشد: "+metaError.message+")";}
+
   closeInvoiceModal();
-  notice("ویرایش فاکتور ثبت شد."+metadataWarning,metadataWarning?"error":"success");
+
+  notice("ویرایش فاکتور ثبت شد.");
+
   await refreshAll();
 
  }catch(e){
@@ -1845,27 +1635,50 @@ function purchaseTotal(){
 $("purchaseQuantity").addEventListener("input",purchaseTotal);
 $("purchaseUnitPrice").addEventListener("input",purchaseTotal);
 
-function renderPurchaseUnitOptions(){
- const select=$("purchaseUnit");if(!select)return;
- const p=productList.find(x=>String(x.id)===$("purchaseProduct").value);
- select.innerHTML="";
- if(!p){select.innerHTML='<option value="1">واحد پایه</option>';return;}
- getProductUnits(p).forEach(u=>{const o=document.createElement("option");o.value=String(u.factor);o.textContent=u.name+" (هر ۱ = "+u.factor+" "+(p.unit||"عدد")+")";select.append(o);});
-}
 async function recordPurchase(){
- const id=$("purchaseProduct").value,q=Number($("purchaseQuantity").value),price=Number($("purchaseUnitPrice").value),factor=Number($("purchaseUnit").value||1);
+ const id=$("purchaseProduct").value;
+ const q=Number($("purchaseQuantity").value);
+ const price=Number($("purchaseUnitPrice").value);
+
  if(profile?.role!=="manager")return;
- if(!id||!Number.isInteger(q)||q<1||$("purchaseUnitPrice").value===""||!Number.isFinite(price)||price<0||!Number.isInteger(factor)||factor<1){
+
+ if(
+  !id||
+  !Number.isInteger(q)||
+  q<1||
+  $("purchaseUnitPrice").value===""||
+  !Number.isFinite(price)||
+  price<0
+ ){
   return message("purchaseMessage","اطلاعات خرید معتبر نیست.","error");
  }
+
  setBusy("recordPurchaseButton",true);
+
  try{
-  const {error}=await db.rpc("record_purchase",{p_product_id:Number(id),p_quantity:q*factor,p_unit_price:price/factor});
+  const {error}=await db.rpc("record_purchase",{
+   p_product_id:Number(id),
+   p_quantity:q,
+   p_unit_price:price
+  });
+
   if(error)throw error;
-  closePurchaseModal();notice("خرید ثبت شد؛ موجودی بر اساس واحد پایه افزایش یافت.");
-  await Promise.all([loadProducts(),loadPurchases()]);
- }catch(e){message("purchaseMessage",e.message,"error");}
- finally{setBusy("recordPurchaseButton",false);}
+
+  closePurchaseModal();
+
+  notice("خرید ثبت شد.");
+
+  await Promise.all([
+   loadProducts(),
+   loadPurchases()
+  ]);
+
+ }catch(e){
+  message("purchaseMessage",e.message,"error");
+
+ }finally{
+  setBusy("recordPurchaseButton",false);
+ }
 }
 
 async function loadPurchases(){
@@ -1975,7 +1788,7 @@ async function loadCustomers(){
 async function renderCustomerTables(){
  const [ir,pr,cr]=await Promise.all([
   db.from("invoices").select("customer_id,total,paid"),
-  db.from("customer_payments").select("customer_id,unallocated_amount"),
+  db.from("customer_payments").select("customer_id,amount"),
   db.from("customer_credits").select("customer_id,amount")
  ]);
 
@@ -1988,24 +1801,23 @@ async function renderCustomerTables(){
  }
 
  const invoices=ir.data||[];
- const unallocatedPayments=pr.data||[];
+ const payments=pr.data||[];
  const credits=cr.data||[];
 
  const rows=customers.map(c=>{
   const debt=invoices
    .filter(x=>String(x.customer_id)===String(c.id))
-   .reduce((s,x)=>s+Math.max(0,safeNumber(x.total)-safeNumber(x.paid)),0);
+   .reduce((s,x)=>s+safeNumber(x.total)-safeNumber(x.paid),0);
 
-  // پرداخت تخصیص‌یافته قبلاً در invoices.paid لحاظ شده؛ فقط مانده تخصیص‌نیافته کسر می‌شود.
-  const unallocated=unallocatedPayments
+  const received=payments
    .filter(x=>String(x.customer_id)===String(c.id))
-   .reduce((s,x)=>s+safeNumber(x.unallocated_amount),0);
+   .reduce((s,x)=>s+safeNumber(x.amount),0);
 
   const credit=credits
    .filter(x=>String(x.customer_id)===String(c.id))
    .reduce((s,x)=>s+safeNumber(x.amount),0);
 
-  return {...c,balance:debt-unallocated-credit};
+  return {...c,balance:debt-received-credit};
  });
 
  const render=(target,manager)=>{
@@ -2432,44 +2244,6 @@ function renderReturnLines() {
     "محاسبه مرجوعی بر اساس قیمت‌های تاریخی همان فاکتور انجام می‌شود.";
 }
 
-function setReturnQty(index,value){
- const item=returnLines[index];
- if(!item)return;
- const qty=Number(value);
- const remaining=Math.max(0,safeNumber(item.quantity)-safeNumber(item.returned_quantity));
- if(!Number.isInteger(qty)||qty<0||qty>remaining){
-  item.returnQty=0;
-  notice("تعداد مرجوعی باید عدد صحیح و در محدوده تعداد قابل مرجوع باشد.","error");
- }else{
-  item.returnQty=qty;
- }
- const total=returnLines.reduce((sum,x)=>sum+safeNumber(x.returnQty)*safeNumber(x.unit_price),0);
- $("returnMessage").textContent="مبلغ فروش اقلام انتخاب‌شده برای مرجوعی: "+money(total);
-}
-
-async function processReturn(){
- if(!selectedReturnInvoice)return;
- const items=returnLines.filter(x=>safeNumber(x.returnQty)>0).map(x=>({sale_id:Number(x.id),quantity:Number(x.returnQty)}));
- if(!items.length)return message("returnMessage","حداقل یک قلم برای مرجوعی انتخاب کن.","error");
- setBusy("processReturnButton",true);
- try{
-  const {data,error}=await db.rpc("process_invoice_return",{
-   p_invoice_id:Number(selectedReturnInvoice.id),
-   p_items:items,
-   p_reason:$("returnReason").value.trim()
-  });
-  if(error)throw error;
-  const result=Array.isArray(data)?data[0]:data;
-  closeReturnModal();
-  await refreshAll();
-  notice("مرجوعی ثبت شد. مبلغ بستانکاری: "+money(result?.credit_added||0));
- }catch(e){
-  message("returnMessage","ثبت مرجوعی ناموفق: "+e.message,"error");
- }finally{
-  setBusy("processReturnButton",false);
- }
-}
-
 /* ==========================================
    اصلاح نهایی محصولات و فاکتورها
    بدون نمایش موجودی به مدیر و ویزیتور
@@ -2517,8 +2291,8 @@ async function loadProducts() {
   if (!db || !profile) return;
 
   const fields = profile.role === "manager"
-    ? "id,name,code,category,unit,unit_options,package_unit,package_factor,carton_unit,carton_factor,buy_price,sell_price,consumer_price,stock,min_stock,barcode,description,image_url,is_archived,sort_order"
-    : "id,name,category,unit,unit_options,package_unit,package_factor,carton_unit,carton_factor,sell_price,consumer_price,stock,barcode,description,image_url,is_archived,sort_order";
+    ? "id,name,code,category,unit,buy_price,sell_price,consumer_price,stock,min_stock,barcode,description,image_url,is_archived,sort_order"
+    : "id,name,category,unit,sell_price,consumer_price,stock,barcode,description,image_url,is_archived,sort_order";
 
   const { data, error } = await db
     .from("products")
@@ -2645,9 +2419,8 @@ async function renderProducts() {
     }
 
     const imageUrl = await getProductImage(p.image_url);
-    const inventoryView = formatInventory(p);
-    const stock = inventoryView.stock;
-    const minStock = inventoryView.minStock;
+    const stock = Math.max(0, Number(p.stock) || 0);
+    const minStock = Math.max(0, Number(p.min_stock) || 0);
 
     card.innerHTML = `
       <div style="
@@ -2701,13 +2474,12 @@ async function renderProducts() {
         <strong>${stock}</strong>
         ${escapeHtml(p.unit || "عدد")}
       </p>
-      <p class="small">واحدهای فروش: ${getProductUnits(p).map(u=>escapeHtml(u.name)+" × "+money(u.factor)).join("، ")}</p>
 
       ${
         isManager
           ? `
             <p>قیمت خرید: ${money(p.buy_price || 0)}</p>
-            <p>حداقل موجودی: ${minStock} ${escapeHtml(inventoryView.unit)}</p>
+            <p>حداقل موجودی: ${minStock} ${escapeHtml(p.unit || "عدد")}</p>
 
             <div class="product-actions">
               <button class="secondary"
@@ -2888,34 +2660,183 @@ async function archiveProduct(id) {
   }
 }
 
-/* فرم افزودن محصول با واحدهای قابل تعریف */
-/* فرم افزودن محصول با واحدهای قابل تعریف */
-function openProductModal(){if(profile?.role!=="manager")return;editingProductId=null;$("productName").value="";$("unit").value="عدد";renderProductUnitEditor([]);$("stock").value="";$("stockUnit").value="1";$("minStock").value="";updateStockInputHints();$("buyPrice").value="";$("sellPrice").value="";$("consumerPrice").value="";$("barcode").value="";$("description").value="";$("productImage").value="";$("categorySelect").value="";$("productModal").querySelector(".modalhead h2").textContent="افزودن محصول";$("addProductButton").textContent="ثبت محصول";$("productModal").classList.remove("hidden");}
-function openEditProduct(id){if(profile?.role!=="manager")return;const p=productList.find(x=>String(x.id)===String(id));if(!p)return;editingProductId=p.id;$("productName").value=p.name||"";$("unit").value=p.unit||"عدد";renderProductUnitEditor(getProductUnits(p).slice(1));const preferred=getPreferredInventoryUnit(p);refreshStockUnitOptions(preferred.name);$("stockUnit").value=String(preferred.factor);$("stock").value=safeNumber(p.stock)/preferred.factor;$("minStock").value=safeNumber(p.min_stock)/preferred.factor;updateStockInputHints();$("buyPrice").value=p.buy_price??"";$("sellPrice").value=p.sell_price??"";$("consumerPrice").value=p.consumer_price??"";$("barcode").value=p.barcode||"";$("description").value=p.description||"";$("productImage").value="";$("categorySelect").value=p.category||"";$("productModal").querySelector(".modalhead h2").textContent="ویرایش محصول";$("addProductButton").textContent="ذخیره تغییرات";$("productModal").classList.remove("hidden");}
-async function addProduct(){
- if(profile?.role!=="manager")return;
- const name=$("productName").value.trim(),baseUnit=$("unit").value.trim()||"عدد",buy=Number($("buyPrice").value),sell=Number($("sellPrice").value),consumer=Number($("consumerPrice").value),enteredStock=Number($("stock").value),stockFactor=Number($("stockUnit").value||1),stock=enteredStock*stockFactor,enteredMinStock=Number($("minStock").value),minStock=enteredMinStock*stockFactor,unitOptions=readProductUnitEditor();
- if(!name||$("buyPrice").value===""||$("sellPrice").value===""||$("consumerPrice").value===""||$("stock").value===""||$("minStock").value==="")return notice("اطلاعات محصول را کامل کن.","error");
- if(![buy,sell,consumer,enteredStock,stock,enteredMinStock,minStock,stockFactor].every(Number.isFinite)||[buy,sell,consumer,enteredStock,stock,enteredMinStock,minStock].some(x=>x<0)||!Number.isInteger(stock)||!Number.isInteger(minStock))return notice("مقادیر قیمت و موجودی معتبر نیستند.","error");
- const seen=new Set([baseUnit.toLocaleLowerCase("fa")]);for(const u of unitOptions){const k=u.name.toLocaleLowerCase("fa");if(seen.has(k)||!Number.isInteger(u.factor)||u.factor<2)return notice("نام واحدها نباید تکراری باشد و ضریب هر واحد باید عدد صحیح بزرگ‌تر از ۱ باشد.","error");seen.add(k);}
- if(!Number.isInteger(stockFactor)||stockFactor<1)return notice("واحد موجودی اولیه معتبر نیست.","error");
- const duplicateByName=editingProductId===null&&productList.some(p=>!p.is_archived&&String(p.name||"").trim().toLocaleLowerCase("fa")===name.toLocaleLowerCase("fa"));
- setBusy("addProductButton",true);let uploadedPath=null;
- try{
-  const file=$("productImage").files[0];if(file&&!duplicateByName)uploadedPath=await uploadProductImage(file);
-  const first=unitOptions[0]||null,second=unitOptions[1]||null;
-  const productData={name,category:$("categorySelect").value||null,unit:baseUnit,unit_options:unitOptions,package_unit:first?.name||null,package_factor:first?.factor||1,carton_unit:second?.name||null,carton_factor:second?(first&&second.factor%first.factor===0?second.factor/first.factor:second.factor):1,buy_price:buy,sell_price:sell,consumer_price:consumer,stock,min_stock:minStock,barcode:$("barcode").value.trim()||null,description:$("description").value.trim(),is_archived:false};
-  if(editingProductId!==null){const old=productList.find(p=>String(p.id)===String(editingProductId));productData.image_url=uploadedPath||old?.image_url||null;const {error}=await db.from("products").update(productData).eq("id",editingProductId);if(error)throw error;notice("اطلاعات محصول و واحدهای آن ویرایش شد.");}
-  else{
-   const duplicate=productList.find(p=>!p.is_archived&&String(p.name||"").trim().toLocaleLowerCase("fa")===name.toLocaleLowerCase("fa"));
-   if(duplicate){const oldUnits=getProductUnits(duplicate),same=oldUnits.length===unitOptions.length+1&&oldUnits.slice(1).every((u,i)=>u.name===unitOptions[i]?.name&&u.factor===unitOptions[i]?.factor)&&(duplicate.unit||"عدد")===baseUnit;if(!same)throw new Error("این نام محصول قبلاً با واحدهای متفاوت ثبت شده است. برای افزایش موجودی، واحدها باید یکسان باشند.");const {error}=await db.from("products").update({stock:safeNumber(duplicate.stock)+stock}).eq("id",duplicate.id);if(error)throw error;if(uploadedPath){await db.storage.from("product-images").remove([uploadedPath]);uploadedPath=null;}notice("محصول تکراری بود؛ موجودی آن بر اساس واحد پایه افزایش یافت.");}
-   else{productData.sort_order=productList.reduce((m,p)=>Math.max(m,safeNumber(p.sort_order)),0)+1;productData.image_url=uploadedPath;const {error}=await db.from("products").insert(productData);if(error)throw error;notice("محصول جدید ثبت شد.");}
-  }
-  editingProductId=null;closeProductModal();await loadProducts();
- }catch(error){if(uploadedPath)await db.storage.from("product-images").remove([uploadedPath]);notice("عملیات محصول ناموفق بود: "+error.message,"error");}
- finally{setBusy("addProductButton",false);}
+/* فرم افزودن محصول */
+function openProductModal() {
+  if (profile?.role !== "manager") return;
+
+  editingProductId = null;
+
+  $("productName").value = "";
+  $("unit").value = "";
+  $("stock").value = "";
+$("minStock").value = "";
+  $("buyPrice").value = "";
+  $("sellPrice").value = "";
+  $("consumerPrice").value = "";
+  $("barcode").value = "";
+  $("description").value = "";
+  $("productImage").value = "";
+  $("categorySelect").value = "";
+
+  $("productModal").querySelector(".modalhead h2").textContent =
+    "افزودن محصول";
+
+  $("addProductButton").textContent = "ثبت محصول";
+
+  $("productModal").classList.remove("hidden");
 }
 
+/* ویرایش محصول */
+function openEditProduct(id) {
+  if (profile?.role !== "manager") return;
+
+  const p = productList.find(
+    x => String(x.id) === String(id)
+  );
+
+  if (!p) return;
+
+  editingProductId = p.id;
+
+  $("productName").value = p.name || "";
+  $("unit").value = p.unit || "";
+  $("buyPrice").value = p.buy_price ?? "";
+  $("sellPrice").value = p.sell_price ?? "";
+  $("consumerPrice").value = p.consumer_price ?? "";
+  $("barcode").value = p.barcode || "";
+  $("description").value = p.description || "";
+  $("productImage").value = "";
+  $("categorySelect").value = p.category || "";
+
+  $("productModal").querySelector(".modalhead h2").textContent =
+    "ویرایش محصول";
+
+  $("addProductButton").textContent = "ذخیره تغییرات";
+
+  $("productModal").classList.remove("hidden");
+}
+
+/* ثبت محصول جدید یا ذخیره ویرایش */
+
+async function addProduct() {
+  if (profile?.role !== "manager") return;
+
+  const name = $("productName").value.trim();
+  const buy = Number($("buyPrice").value);
+  const sell = Number($("sellPrice").value);
+  const consumer = Number($("consumerPrice").value);
+  const stock = Number($("stock").value);
+  const minStock = Number($("minStock").value);
+
+  if (
+    !name ||
+    $("buyPrice").value === "" ||
+    $("sellPrice").value === "" ||
+    $("consumerPrice").value === "" ||
+    $("stock").value === "" ||
+    $("minStock").value === ""
+  ) {
+    return notice("اطلاعات محصول را کامل کن.", "error");
+  }
+
+  if (
+    ![buy, sell, consumer, stock, minStock].every(Number.isFinite) ||
+    [buy, sell, consumer, stock, minStock].some(x => x < 0) ||
+    !Number.isInteger(stock) ||
+    !Number.isInteger(minStock)
+  ) {
+    return notice("مقادیر معتبر نیستند.", "error");
+  }
+  const imageFile = $("productImage")?.files?.[0];
+
+if (editingProductId === null && !imageFile) {
+  return notice("برای ثبت محصول باید عکس انتخاب کنی.", "error");
+}
+  setBusy("addProductButton", true);
+
+  let uploadedPath = null;
+
+  try {
+    const file = $("productImage").files[0];
+
+    if (file) {
+      uploadedPath = await uploadProductImage(file);
+    }
+
+    const productData = {
+      name,
+      category: $("categorySelect").value || null,
+      unit: $("unit").value.trim() || "عدد",
+      buy_price: buy,
+      sell_price: sell,
+      consumer_price: consumer,
+      stock: stock,
+      min_stock: minStock,
+      barcode: $("barcode").value.trim() || null,
+      description: $("description").value.trim(),
+      is_archived: false
+    };
+
+    if (editingProductId !== null) {
+      const old = productList.find(
+        p => String(p.id) === String(editingProductId)
+      );
+
+      productData.image_url = uploadedPath
+        ? uploadedPath
+        : old?.image_url || null;
+
+      const { error } = await db
+        .from("products")
+        .update(productData)
+        .eq("id", editingProductId);
+
+      if (error) throw error;
+
+      notice("اطلاعات محصول ویرایش شد.");
+
+    } else {
+      const maxOrder = productList.reduce(
+        (max, p) => Math.max(max, safeNumber(p.sort_order)),
+        0
+      );
+
+      productData.sort_order = maxOrder + 1;
+      productData.image_url = uploadedPath;
+
+      const { error } = await db
+        .from("products")
+        .insert(productData);
+
+      if (error) throw error;
+
+      notice("محصول جدید ثبت شد.");
+    }
+
+    editingProductId = null;
+
+    closeProductModal();
+
+    await loadProducts();
+
+  } catch (error) {
+    if (uploadedPath) {
+      await db.storage
+        .from("product-images")
+        .remove([uploadedPath]);
+    }
+
+    notice(
+      "عملیات محصول ناموفق بود: " + error.message,
+      "error"
+    );
+
+  } finally {
+    setBusy("addProductButton", false);
+  }
+}
+
+/* بستن فرم محصول */
 function closeProductModal() {
   $("productModal").classList.add("hidden");
   editingProductId = null;
@@ -2937,8 +2858,6 @@ function closeInvoicePicker() {
 }
 
 /* ساخت فهرست انتخاب چندمحصولی */
-
-
 async function renderInvoicePicker() {
   const box = $("invoicePickerList");
   if (!box) return;
@@ -2958,150 +2877,70 @@ async function renderInvoicePicker() {
   });
 
   if (!list.length) {
-    box.innerHTML = `
-      <div class="empty-state" style="padding:25px;text-align:center">
-        محصولی پیدا نشد.
-      </div>
-    `;
+    box.textContent = "محصولی پیدا نشد.";
     return;
   }
 
   let html = `
-    <div style="
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-      gap:16px;
-      padding:10px 2px;
-    ">
+    <table>
+      <tr>
+        <th>انتخاب</th>
+        <th>نام محصول</th>
+        <th>قیمت فروش</th>
+        <th>قیمت مصرف‌کننده</th>
+        <th>موجودی</th>
+        <th>تعداد</th>
+      </tr>
   `;
 
   for (const p of list) {
     const imageUrl = await getProductImage(p.image_url);
     const id = escapeHtml(p.id);
-    const inventoryView = formatInventory(p);
-    const stock = inventoryView.stock;
-
+    const stock = Math.max(0, Number(p.stock) || 0);
     const alreadyAdded = invoiceItems.find(
       x => String(x.product.id) === String(p.id)
     );
-
     const remaining = Math.max(
       0,
-      stock - (Number(alreadyAdded?.quantity) || 0)
+      stock - (alreadyAdded?.quantity || 0)
     );
 
     html += `
-      <div style="
-        border:1px solid var(--border-color,#ddd);
-        border-radius:14px;
-        padding:12px;
-        background:var(--card-bg,transparent);
-        min-width:0;
-        display:flex;
-        flex-direction:column;
-        gap:9px;
-      ">
+      <tr>
+        <td>
+          <input
+            type="checkbox"
+            class="invoice-pick-check"
+            data-id="${id}"
+            style="width:auto"
+            ${remaining < 1 ? "disabled" : ""}
+          >
+        </td>
 
-        <div style="
-          width:100%;
-          aspect-ratio:1/1;
-          overflow:hidden;
-          border-radius:10px;
-          background:var(--surface-secondary,#f3f3f3);
-          display:flex;
-          align-items:center;
-          justify-content:center;
-        ">
+        <td>
           ${
             imageUrl
-              ? `<img
-                  src="${escapeHtml(imageUrl)}"
-                  alt="${escapeHtml(p.name)}"
-                  style="
-                    width:100%;
-                    height:100%;
-                    object-fit:contain;
-                    display:block;
-                  "
-                >`
-              : `<span style="color:#888">بدون عکس</span>`
+              ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(p.name)}"
+                  style="width:65px;height:65px;object-fit:contain;border-radius:8px">`
+              : "بدون عکس"
           }
-        </div>
+          <br>
+          ${escapeHtml(p.name)}
+        </td>
 
-        <div style="
-          font-size:16px;
-          font-weight:700;
-          min-height:42px;
-          line-height:1.8;
-        ">
-          ${escapeHtml(p.name || "بدون نام")}
-        </div>
+        <td>${money(p.sell_price)}</td>
 
-        <div style="font-size:13px;line-height:2">
-          <div>
-            دسته‌بندی:
-            ${escapeHtml(p.category || "بدون دسته‌بندی")}
-          </div>
+        <td>
+          ${
+            p.consumer_price == null
+              ? "نامشخص"
+              : money(p.consumer_price)
+          }
+        </td>
 
-          <div>
-            قیمت فروش:
-            <strong>${money(p.sell_price || 0)}</strong>
-          </div>
+        <td>${stock}</td>
 
-          <div>
-            قیمت مصرف‌کننده:
-            <strong>
-              ${
-                p.consumer_price == null
-                  ? "نامشخص"
-                  : money(p.consumer_price)
-              }
-            </strong>
-          </div>
-
-          <div>
-            موجودی:
-            <strong>${stock}</strong>
-            ${escapeHtml(inventoryView.unit)}
-          </div>
-
-          <div class="small">واحدها: ${getProductUnits(p).map(u=>escapeHtml(u.name)+" × "+money(u.factor)).join("، ")}</div>
-          <div style="color:${remaining > 0 ? "var(--success,#16834a)" : "var(--danger,#d33)"}">
-            قابل انتخاب:
-            <strong>${remaining}</strong>
-          </div>
-        </div>
-
-        <div style="
-          border-top:1px solid var(--border-color,#ddd);
-          padding-top:10px;
-          margin-top:auto;
-        ">
-          <label style="
-            display:flex;
-            align-items:center;
-            gap:8px;
-            font-weight:600;
-            margin-bottom:9px;
-          ">
-            <input
-              type="checkbox"
-              class="invoice-pick-check"
-              data-id="${id}"
-              style="width:18px;height:18px"
-              ${remaining < 1 ? "disabled" : ""}
-            >
-            انتخاب محصول
-          </label>
-
-          <label style="
-            display:block;
-            font-size:13px;
-            margin-bottom:5px;
-          ">
-            تعداد موردنظر
-          </label>
-
+        <td>
           <input
             type="number"
             min="1"
@@ -3110,16 +2949,14 @@ async function renderInvoicePicker() {
             value="${remaining > 0 ? 1 : 0}"
             class="invoice-pick-quantity"
             data-id="${id}"
-            style="width:100%;box-sizing:border-box"
             ${remaining < 1 ? "disabled" : ""}
           >
-        </div>
-
-      </div>
+        </td>
+      </tr>
     `;
   }
 
-  box.innerHTML = html + "</div>";
+  box.innerHTML = html + "</table>";
 }
 
 /* افزودن تمام محصولات انتخاب‌شده */
@@ -3194,16 +3031,10 @@ function addSelectedInvoiceProducts() {
 
     if (old) {
       old.quantity += quantity;
-      old.saleUnit = old.product.unit || "عدد";
-      old.factor = 1;
-      old.saleQty = old.quantity;
     } else {
       invoiceItems.push({
         product,
-        quantity,
-        saleQty: quantity,
-        saleUnit: product.unit || "عدد",
-        factor: 1
+        quantity
       });
     }
   });
@@ -3239,35 +3070,103 @@ function openInvoiceModal() {
   if ($("invoicePhoto")) $("invoicePhoto").value = "";
   $("saleMessage").textContent = "";
   $("recordSaleButton").textContent = "ثبت فاکتور";
-  $("recordSaleButton").onclick = recordSale;
 
   $("invoiceModal").classList.remove("hidden");
 }
 
-/* نمایش مقدار واحد فروش و مقدار تبدیل‌شده به واحد پایه */
-/* نمایش مقدار واحد فروش و مقدار تبدیل‌شده به واحد پایه */
-function renderInvoiceItems(){
- const box=$("invoiceItems");if(!box)return;
- if(!invoiceItems.length){box.textContent="هنوز محصولی اضافه نشده است.";$("invoiceTotal").textContent="";return;}
- let sellTotal=0,consumerTotal=0,consumerKnown=true;
- let h="<table><tr><th>محصول</th><th>واحد فروش</th><th>تعداد</th><th>مقدار پایه</th><th>قیمت واحد فروش</th><th>جمع فروش</th><th>قیمت مصرف‌کننده</th><th>جمع مصرف‌کننده</th><th>عملیات</th></tr>";
- invoiceItems.forEach((x,i)=>{
-  const p=x.product,units=getProductUnits(p),current=units.find(u=>u.name===(x.saleUnit||p.unit))||units[0];
-  const factor=Math.max(1,Math.trunc(safeNumber(x.factor)||current.factor));x.factor=factor;
-  if(x.saleQty==null)x.saleQty=safeNumber(x.quantity)/factor;
-  const baseQty=safeNumber(x.quantity),basePrice=safeNumber(p.sell_price),unitPrice=basePrice*factor,lineTotal=baseQty*basePrice;
-  sellTotal+=lineTotal;const cp=p.consumer_price==null?null:safeNumber(p.consumer_price)*factor;
-  const cpTotal=p.consumer_price==null?null:baseQty*safeNumber(p.consumer_price);
-  if(cpTotal==null)consumerKnown=false;else consumerTotal+=cpTotal;
-  const options=units.map(u=>`<option value="${escapeHtml(u.name)}" ${u.name===current.name?"selected":""}>${escapeHtml(u.name)}</option>`).join("");
-  h+=`<tr><td>${escapeHtml(p.name)}</td><td><select onchange="setInvoiceItemUnit(${i},this.value)">${options}</select></td>
-   <td><input type="number" min="1" step="1" value="${escapeHtml(x.saleQty)}" style="width:82px" onchange="setInvoiceItemQuantity(${i},this.value)" onblur="setInvoiceItemQuantity(${i},this.value)"></td>
-   <td>${money(baseQty)} ${escapeHtml(p.unit||"عدد")}</td><td>${money(unitPrice)}</td><td>${money(lineTotal)}</td>
-   <td>${cp==null?"نامشخص":money(cp)}</td><td>${cpTotal==null?"نامشخص":money(cpTotal)}</td>
-   <td><button class="danger" onclick="removeInvoiceItem(${i})">حذف</button></td></tr>`;
- });
- box.innerHTML=h+"</table>";
- $("invoiceTotal").innerHTML=`<div>جمع فروش: <b>${money(sellTotal)}</b></div><div>جمع قیمت مصرف‌کننده: <b>${consumerKnown?money(consumerTotal):"نامشخص"}</b></div><div>اختلاف: <b>${consumerKnown?money(consumerTotal-sellTotal):"نامشخص"}</b></div><p class="small">قیمت‌ها بر اساس واحد پایه محاسبه می‌شوند؛ موجودی نیز به مقدار پایه کاهش می‌یابد.</p>`;
+/* نمایش دو قیمت در اقلام فاکتور */
+function renderInvoiceItems() {
+  const box = $("invoiceItems");
+
+  if (!box) return;
+
+  if (!invoiceItems.length) {
+    box.textContent = "هنوز محصولی اضافه نشده است.";
+    $("invoiceTotal").textContent = "";
+    return;
+  }
+
+  let sellTotal = 0;
+  let consumerTotal = 0;
+  let consumerKnown = true;
+
+  let h = `
+    <table>
+      <tr>
+        <th>محصول</th>
+        <th>تعداد</th>
+        <th>قیمت فروش</th>
+        <th>جمع فروش</th>
+        <th>قیمت مصرف‌کننده</th>
+        <th>جمع مصرف‌کننده</th>
+        <th>عملیات</th>
+      </tr>
+  `;
+
+  invoiceItems.forEach((x, i) => {
+    const p = x.product;
+    const quantity = safeNumber(x.quantity);
+    const sell = safeNumber(p.sell_price);
+    const sellAmount = quantity * sell;
+
+    sellTotal += sellAmount;
+
+    let consumer = "نامشخص";
+    let consumerAmount = "نامشخص";
+
+    if (p.consumer_price != null) {
+      const cp = safeNumber(p.consumer_price);
+
+      consumer = money(cp);
+      consumerAmount = money(cp * quantity);
+
+      consumerTotal += cp * quantity;
+    } else {
+      consumerKnown = false;
+    }
+
+    h += `
+      <tr>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${money(quantity)}</td>
+        <td>${money(sell)}</td>
+        <td>${money(sellAmount)}</td>
+        <td>${consumer}</td>
+        <td>${consumerAmount}</td>
+        <td>
+          <button
+            class="danger"
+            onclick="removeInvoiceItem(${i})">
+            حذف
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  box.innerHTML = h + "</table>";
+
+  $("invoiceTotal").innerHTML = `
+    <div>جمع فروش: <b>${money(sellTotal)}</b></div>
+
+    <div>
+      جمع قیمت مصرف‌کننده:
+      <b>
+        ${consumerKnown ? money(consumerTotal) : "نامشخص"}
+      </b>
+    </div>
+
+    <div>
+      اختلاف:
+      <b>
+        ${
+          consumerKnown
+            ? money(consumerTotal - sellTotal)
+            : "نامشخص"
+        }
+      </b>
+    </div>
+  `;
 }
 
 function removeInvoiceItem(index) {
@@ -3296,7 +3195,7 @@ async function openEditInvoice(id) {
   const { data, error } = await db
     .from("sales")
     .select(
-      "id,product_id,quantity,returned_quantity,unit_price,consumer_price_at_sale,sale_unit,sale_quantity,unit_factor,products(name,unit,unit_options,package_unit,package_factor,carton_unit,carton_factor,category,barcode,image_url)"
+      "id,product_id,quantity,returned_quantity,unit_price,consumer_price_at_sale,products(name,unit,category,barcode,image_url)"
     )
     .eq("invoice_id", id);
 
@@ -3306,33 +3205,26 @@ async function openEditInvoice(id) {
 
   editingInvoiceId = id;
 
-  invoiceItems = (data || []).map(x => {
-    const baseQty=Math.max(0,safeNumber(x.quantity)-safeNumber(x.returned_quantity));
-    let factor=Math.max(1,safeNumber(x.unit_factor)||1);
-    let saleUnit=x.sale_unit||x.products?.unit||"عدد";
-    if(baseQty%factor!==0){factor=1;saleUnit=x.products?.unit||"عدد";}
-    return {
-      product:{
-        id:x.product_id,
-        name:x.products?.name||"محصول",
-        unit:x.products?.unit||"عدد",
-        unit_options:x.products?.unit_options||[],
-        package_unit:x.products?.package_unit||null,
-        package_factor:x.products?.package_factor??1,
-        carton_unit:x.products?.carton_unit||null,
-        carton_factor:x.products?.carton_factor??1,
-        category:x.products?.category||"",
-        barcode:x.products?.barcode||"",
-        image_url:x.products?.image_url||null,
-        sell_price:x.unit_price,
-        consumer_price:x.consumer_price_at_sale
-      },
-      quantity:baseQty,
-      saleQty:baseQty/factor,
-      saleUnit,
-      factor
-    };
-  }).filter(x=>x.quantity>0);
+  invoiceItems = (data || []).map(x => ({
+    product: {
+      id: x.product_id,
+      name: x.products?.name || "محصول",
+      unit: x.products?.unit || "عدد",
+      category: x.products?.category || "",
+      barcode: x.products?.barcode || "",
+      image_url: x.products?.image_url || null,
+
+      /* قیمت‌های تاریخی فاکتور */
+      sell_price: x.unit_price,
+      consumer_price: x.consumer_price_at_sale
+    },
+
+    quantity: Math.max(
+      0,
+      safeNumber(x.quantity) -
+      safeNumber(x.returned_quantity)
+    )
+  })).filter(x => x.quantity > 0);
 
   renderInvoiceItems();
   renderCustomerOptions();
@@ -3343,7 +3235,6 @@ async function openEditInvoice(id) {
   $("saleNote").value = inv.note || "";
   $("saleMessage").textContent = "";
   $("recordSaleButton").textContent = "ذخیره تغییرات";
-  $("recordSaleButton").onclick = saveInvoiceEdit;
 
   $("invoiceModal").classList.remove("hidden");
 }
@@ -3358,11 +3249,12 @@ function renderPurchaseProductOptions() {
 
   productList.forEach(p => {
     const option = document.createElement("option");
+
     option.value = p.id;
     option.textContent = p.name;
+
     select.append(option);
   });
-  renderPurchaseUnitOptions();
 }
 startConnection();
 </script>
